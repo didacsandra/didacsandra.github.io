@@ -3,39 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Didacsandra – Indie game assets & games</title>
-<meta name="description" content="Didacsandra: indie game studio from Perpignan, France. Animated creature packs, 3D models, comics and mobile games.">
+<title>Didacsandra – Animated creatures & indie games</title>
+<meta name="description" content="Didacsandra: indie game studio from Perpignan, France. Animated top-down creature sprite packs, 3D models, comics and mobile games.">
+<meta property="og:title" content="Didacsandra – Animated creatures & indie games">
+<meta property="og:image" content="https://didacsandra.github.io/img/pack1_cover.png">
 <style>
-body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#111318;color:#e8e8ea;line-height:1.6}
-main{max-width:760px;margin:0 auto;padding:48px 20px}
-h1{font-size:2.4rem;margin:0 0 4px}
-.tag{color:#9aa0aa;margin:0 0 32px}
-h2{margin-top:40px;font-size:1.3rem;border-bottom:1px solid #2a2d35;padding-bottom:6px}
-a{color:#4fc3f7}
-ul{padding-left:20px}
-.btns a{display:inline-block;margin:6px 8px 6px 0;padding:10px 16px;background:#1e88e5;color:#fff;border-radius:8px;text-decoration:none}
-footer{margin-top:56px;color:#7a808a;font-size:.9rem}
+:root{--bg:#0d0b1a;--card:#1a1630;--txt:#efeaff;--mut:#a99fd0;--a1:#ff4fa3;--a2:#ffb347;--a3:#38e1ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:var(--a3)}
+.hero{position:relative;overflow:hidden;padding:70px 20px 90px;text-align:center;
+ background:radial-gradient(circle at 20% 20%,#ff4fa355,transparent 45%),radial-gradient(circle at 80% 30%,#38e1ff44,transparent 45%),radial-gradient(circle at 50% 100%,#ffb34744,transparent 50%),linear-gradient(160deg,#1b1240,#0d0b1a)}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/pack2_showcase.gif) center/cover;opacity:.13;filter:blur(1px)}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);margin:0;letter-spacing:2px;
+ background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px #ff4fa333}
+.hero p{max-width:620px;margin:12px auto 26px;color:#ddd5ff;font-size:1.15rem}
+.parade{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:10px 0 28px}
+.parade img{width:96px;height:96px;image-rendering:auto;filter:drop-shadow(0 6px 10px #000a);animation:bob 2.4s ease-in-out infinite}
+.parade img:nth-child(2n){animation-delay:.6s}.parade img:nth-child(3n){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.btn{display:inline-block;margin:6px;padding:13px 24px;border-radius:999px;font-weight:bold;text-decoration:none;color:#14102a;background:linear-gradient(90deg,var(--a2),var(--a1));box-shadow:0 6px 20px #ff4fa355;transition:transform .15s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.alt{background:linear-gradient(90deg,var(--a3),#7c5cff);color:#fff;box-shadow:0 6px 20px #38e1ff44}
+main{max-width:1060px;margin:0 auto;padding:20px}
+h2{font-size:1.9rem;margin:50px 0 18px;text-align:center}
+h2 span{background:linear-gradient(90deg,var(--a3),var(--a1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid #2d2650;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 36px #ff4fa333}
+.card img.cover{width:100%;display:block;aspect-ratio:630/500;object-fit:cover}
+.card .body{padding:18px 20px 22px}
+.card h3{margin:0 0 6px}
+.price{color:var(--a2);font-weight:bold;font-size:1.2rem}
+.card p{color:var(--mut);margin:8px 0 14px}
+.tags span{display:inline-block;font-size:.78rem;background:#2a2350;color:#cfc4ff;border-radius:999px;padding:3px 10px;margin:2px}
+.show{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.show div{background:radial-gradient(circle,#2d2560,#16122b);border-radius:16px;padding:10px;text-align:center;color:var(--mut);font-size:.85rem}
+.show img{width:100%;max-width:140px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.feat div{background:var(--card);border-radius:14px;padding:18px;border-left:4px solid var(--a1)}
+.feat div:nth-child(2){border-color:var(--a2)}.feat div:nth-child(3){border-color:var(--a3)}
+.ai{margin:40px auto 0;max-width:760px;text-align:center;color:var(--mut);font-size:.92rem;background:#15122a;border-radius:14px;padding:14px 18px}
+footer{text-align:center;color:#7d74a8;padding:40px 20px;font-size:.9rem}
 </style>
 </head>
 <body>
+<header class="hero">
+  <h1>DIDACSANDRA</h1>
+  <p>Indie game studio from Perpignan, France. Animated creatures for your games, comics, and our own games.</p>
+  <div class="parade">
+    <img src="img/Lava_Hound_walk.gif" alt="Lava Hound walking">
+    <img src="img/Boss_StormJaguar_walk.gif" alt="Storm Jaguar boss walking">
+    <img src="img/Volt_Stag_walk.gif" alt="Volt Stag walking">
+    <img src="img/Aurora_Fox_walk.gif" alt="Aurora Fox walking">
+    <img src="img/Toadodile_walk.gif" alt="Toadodile walking">
+    <img src="img/Basalt_Ankylosaur_walk.gif" alt="Basalt Ankylosaur walking">
+  </div>
+  <a class="btn" href="https://didacsandra.itch.io">Shop on itch.io</a>
+  <a class="btn alt" href="https://sandraverse543.gumroad.com">Shop on Gumroad</a>
+</header>
+
 <main>
-<h1>Didacsandra</h1>
-<p class="tag">Indie game studio · Perpignan, France</p>
-<p>We create ready-to-use game assets (animated creatures, sprite sheets, 3D models made in Blender), comics, and our own mobile and browser games.</p>
-<p>Some of our content is AI-assisted (concept generation) and then cleaned up, rigged and animated by hand. AI-assisted products are always labelled.</p>
-<h2>Stores</h2>
-<div class="btns">
-<a href="https://didacsandra.itch.io">itch.io</a>
-<a href="https://www.artstation.com/didacsandra">ArtStation</a>
-</div>
-<h2>Games</h2>
-<ul>
-<li>Mobile games – coming soon on Google Play</li>
-</ul>
-<h2>Contact</h2>
-<p>Email: <a href="mailto:didacsandra25@gmail.com">didacsandra25@gmail.com</a></p>
-<p>Didacsandra – Perpignan, France</p>
-<footer>© 2026 Didacsandra</footer>
+  <h2><span>Asset packs</span></h2>
+  <div class="grid">
+    <div class="card">
+      <a href="https://didacsandra.itch.io/10-top-down-animated-creatures-256"><img class="cover" src="img/pack1_cover.png" alt="10 Top-Down Animated Creatures pack cover"></a>
+      <div class="body">
+        <h3>10 Top-Down Animated Creatures (256×256)</h3>
+        <div class="price">$4.99 · free sample</div>
+        <p>Jaguar, Rhino, Lava Hound, Volt Stag, Camel and more. 6 animations × 8 directions each, sprite sheets + single frames.</p>
+        <div class="tags"><span>2D</span><span>top-down</span><span>8 directions</span><span>Godot</span><span>Unity</span><span>Phaser</span></div>
+        <p><a class="btn" href="https://didacsandra.itch.io/10-top-down-animated-creatures-256">See the pack</a></p>
+      </div>
+    </div>
+    <div class="card">
+      <a href="https://didacsandra.itch.io"><img class="cover" src="img/pack2_cover.png" alt="10 Top-Down Animated Creatures vol. 2 cover"></a>
+      <div class="body">
+        <h3>10 Top-Down Animated Creatures – Vol. 2</h3>
+        <div class="price">Coming soon</div>
+        <p>Lion, Aurora Fox, Badger, Basalt Ankylosaur and 3 bosses: Golden Lynx, Storm Jaguar and Thunder Lizard.</p>
+        <div class="tags"><span>2D</span><span>bosses</span><span>8 directions</span><span>256×256</span></div>
+        <p><a class="btn alt" href="https://didacsandra.itch.io">Follow on itch.io</a></p>
+      </div>
+    </div>
+  </div>
+
+  <h2><span>Meet the creatures</span></h2>
+  <div class="show">
+    <div><img src="img/Rhino_walk.gif" alt="Rhino">Rhino</div>
+    <div><img src="img/Lion_walk.gif" alt="Lion">Lion</div>
+    <div><img src="img/Volt_Stag_walk.gif" alt="Volt Stag">Volt Stag</div>
+    <div><img src="img/Boss_StormJaguar_walk.gif" alt="Storm Jaguar">Storm Jaguar (boss)</div>
+    <div><img src="img/Toadodile_walk.gif" alt="Toadodile">Toadodile</div>
+    <div><img src="img/Aurora_Fox_walk.gif" alt="Aurora Fox">Aurora Fox</div>
+  </div>
+
+  <h2><span>What we make</span></h2>
+  <div class="feat">
+    <div><b>Game assets</b><br>Animated 2D sprites and 3D models, ready for Godot, Unity and Phaser.</div>
+    <div><b>Comics</b><br>Our first comic is in progress.</div>
+    <div><b>Games</b><br>Mobile and browser games, coming soon on Google Play.</div>
+  </div>
+
+  <p class="ai">AI disclosure: concept art is generated with AI, then the 3D models are rigged, animated and rendered by us in Blender. AI-assisted products are always labelled.</p>
 </main>
+
+<footer>
+  Contact: <a href="mailto:didacsandra25@gmail.com">didacsandra25@gmail.com</a> ·
+  <a href="https://www.artstation.com/didacsandra">ArtStation</a> ·
+  <a href="https://didacsandra.itch.io">itch.io</a><br>
+  © 2026 Didacsandra · Perpignan, France
+</footer>
 </body>
 </html>
